@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is $R_2^3(D(21,21))=44$?",
+      "id": "fixed-ramsey-equality",
+      "lean_fragment": "∀ χ : SimpleGraph.TopEdgeLabeling (Fin 44) (Fin 3),\n    ∃ (c : Fin 3) (f : vertices ≃ Fin 44),\n      ∀ u v : vertices, adjacent u v → ((χ.labelGraph c)ᶜ).Adj (f u) (f v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The tree $D(21,21)$ has two adjacent centres and twenty-one distinct leaves attached to each centre.",
+      "id": "double-star-vertices",
+      "lean_fragment": "let vertices := Bool ⊕ (Fin 21 ⊕ Fin 21)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "two adjacent centres and twenty-one distinct leaves attached to each centre",
+      "id": "double-star-edges",
+      "lean_fragment": "let adjacent (u v : vertices) : Prop :=\n    match u, v with\n    | .inl b, .inl d => b ≠ d\n    | .inl b, .inr (.inl _) | .inr (.inl _), .inl b => b = false\n    | .inl b, .inr (.inr _) | .inr (.inr _), .inl b => b = true\n    | .inr _, .inr _ => False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every edge colouring of $K_{44}$ with three available colours",
+      "id": "all-edge-colourings",
+      "lean_fragment": "∀ χ : SimpleGraph.TopEdgeLabeling (Fin 44) (Fin 3),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose edges all avoid some common colour",
+      "id": "common-omitted-colour",
+      "lean_fragment": "∃ (c : Fin 3) (f : vertices ≃ Fin 44),\n      ∀ u v : vertices, adjacent u v → ((χ.labelGraph c)ᶜ).Adj (f u) (f v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "contain a copy of $D(21,21)$",
+      "id": "spanning-copy",
+      "lean_fragment": "f : vertices ≃ Fin 44",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A copy is an ordinary subgraph, with extra host edges between its vertices allowed.",
+      "id": "ordinary-subgraph",
+      "lean_fragment": "∀ u v : vertices, adjacent u v → ((χ.labelGraph c)ᶜ).Adj (f u) (f v)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8371a363af097384321c41d019387bafa6b96465",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the equality question by asking every three-colouring of the complete graph on forty-four vertices for one spanning copy whose edges all omit a common colour. The pinned construction gives an avoiding colouring even on forty-six vertices, yielding a Ramsey lower bound of forty-seven.",
+      "credit": "Amir Khamseh and Mohammad Hassan Safareh pose the case in Problem 9.1 of their December 2026 preprint. The pinned Trureturing blow-up construction supplies the counterexample colouring.",
+      "motivation": "Khamseh and Safareh ask whether the vertex-count lower bound is sharp for the balanced double star with twenty-one leaves at each centre. The two centres and the forty-two leaves make forty-four vertices.",
+      "statement": "Is $R_2^3(D(21,21))=44$? Equivalently, does every edge colouring of $K_{44}$ with three available colours contain a copy of $D(21,21)$ whose edges all avoid some common colour?",
+      "title": "Ramsey equality for the balanced double star with twenty-one leaves at each centre"
+    },
+    "zh": {
+      "contribution": "冻结命题把等号问题写成四十四阶完全图的每种三边染色都含有一个生成双星副本，全副本共同避开一种颜色。固定的膨胀构造还能在四十六阶完全图上避开所有此类副本，给出四十七的拉姆齐数下界。",
+      "credit": "Amir Khamseh 与 Mohammad Hassan Safareh 在二〇二六年十二月的预印本中提出此项。反例染色归于固定提交所载的 Trureturing 膨胀构造。",
+      "motivation": "Amir Khamseh 与 Mohammad Hassan Safareh 问，两侧各有二十一片叶子的平衡双星能否达到顶点数下界。两个中心和四十二片叶子共四十四个顶点。",
+      "statement": "$R_2^3(D(21,21))=44$ 是否成立？等价地，完全图 $K_{44}$ 的每种三边染色是否都含有一个 $D(21,21)$ 副本，使其所有边都避开同一种颜色？",
+      "title": "每侧二十一叶的平衡双星是否达到避色拉姆齐下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-032635-903E-BalancedDoubleStarRamseyEqualityAtTwentyOneLeaves",
+  "review_scope": {
+    "boundary_cases": "K₄₃ 及更小的完全图都容不下 44 个不同顶点。K₄₄ 上双星须生成。单色和恰用两色的标号都被纳入，任选一种未用颜色即可。上游 K₄₆ 染色中允许有两个宿主顶点不被副本使用。",
+    "correspondence": {
+      "conclusion": "题面询问 R₂³(D(21,21))=44。等价断言是对 K₄₄ 的每个三色边标号，都存在一种颜色 c 和一个双星顶点到宿主顶点的双射，使每条双星边的像均避开 c。",
+      "correspondence": "README 第 5、13 行与登记英文题面及假设逐字一致。中英题面保留相同公式、固定叶数和量词顺序。Target 第 4–10 行给出顶点与树边，第 11–13 行依次量化所有标号、同一个被避开的颜色与同一个顶点双射，再逐边检查补图邻接。44 个顶点在同阶宿主内的单射必为双射。",
+      "definitions": "D(a,b) 由一条中心边和分别接在两个中心的 a、b 条悬挂边组成。三边染色是把有限简单完全图每条无向边映到固定三色集合。副本是普通子图。避色意味着全副本共缺至少一种颜色。R₂³(G) 是所有这类染色在 Kₙ 都强迫一个避色 G 副本的最小 n。https://arxiv.org/pdf/2612.18292v1#page=1",
+      "hypotheses": "固定 t=3、a=b=21，染色可以闲置任意颜色。嵌入只要求保留双星的边。两个叶组大小各 21，顶点彼此有别并与两个中心有别。",
+      "reviewer": "site-review-ZDk2DbQHAOC62nFMrpvlJDwABVDoNt00vjUGOEREHV0",
+      "scope": "只判定 Problem 9.1 第二句中 a=21 的一项。作者在第一句另问严格超过顶点数的最小 a。文章的 Theorem 1.3 覆盖 a=10、a=15 或 a≥28。固定目录内的 Problem 9.2 记录涉及比值收敛，其所用叶数 a 趋向无穷。https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=8",
+      "source_statement": "Amir Khamseh 与 Mohammad Hassan Safareh 的《On (t − 1)-chromatic Ramsey number of double stars》，arXiv:2612.18292v1，2026 年 12 月 11 日，印刷页与 PDF 页均为第 7 页，第 9 节 Problem 9.1 第二句。原句（恢复数学排版）为 “Decide whether $R^{3}_{2}(D(a,a)) = 2a+2$ in the remaining balanced cases $2\\leq a\\leq 9$ and $a\\in\\{11,\\ldots,27\\}\\setminus\\{15\\}$.” 本题固定 a=21。该段紧接着说明 a=21=q(q+1)/2 且 q=6，由于六阶射影平面不存在，文中所述射影平面构造无法直接用于此值。https://arxiv.org/pdf/2612.18292v1#page=7"
+    },
+    "dependencies": "冻结目标只导入 Mathlib，使用不交和、Bool、Fin、Equiv、SimpleGraph.TopEdgeLabeling 及颜色子图补图。Ramsey 等号的数学解释用原文 Definition 1.1 和顶点数下界。否证引文以固定提交的 exists_no_spanning_copy 为直接依据，由 exists_blowup_avoiding 和 exists_six_witness 支持。https://arxiv.org/pdf/2612.18292v1#page=1 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L127-L144",
+    "domains": "双星顶点为两个布尔值与两个 Fin 21 的不交和。宿主顶点为 Fin 44，颜色为 Fin 3，分别对应无标号问题中任选的 44 个顶点标签和三种颜色。Ramsey 数取最小自然数阶。",
+    "nonvacuity": "常值标号给出实际的三色标号域元素，也有双方均为 44 个顶点的双射。双星有 43 条要求检查的边。上游构造给出一个实际的坏三色标号，使所有省略颜色和所有顶点双射都失败。",
+    "preparer": "site-publication-8371a363af097384321c41d019387bafa6b96465",
+    "reviewer": "site-review-ZDk2DbQHAOC62nFMrpvlJDwABVDoNt00vjUGOEREHV0",
+    "source_sha256": "866e692b9ab3546243d78199e6af9fd8647bbba59b92a822590544be8f32d666",
+    "target_digest": "39e48a400a45d62121ac0c689b26ec724368ddde2a81c7badebc395fa1e2a42e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amir Khamseh",
+      "Mohammad Hassan Safareh"
+    ],
+    "locator": "Page seven, Section Nine, Problem Nine dot One, second sentence, for twenty-one leaves at each centre",
+    "path": "README.md",
+    "prior_credit": "Amir Khamseh and Mohammad Hassan Safareh pose this case in their classification question. Trureturing's blow-up construction supplies a three-colouring at the order of the tree that refutes equality for twenty-one leaves at each centre.\nAmir Khamseh 与 Mohammad Hassan Safareh 在分类问题中提出这一项。Trureturing 的膨胀构造给出树阶完全图上的反例染色，排除了每侧二十一叶时的等号。",
+    "revision": "8371a363af097384321c41d019387bafa6b96465",
+    "sha256": "866e692b9ab3546243d78199e6af9fd8647bbba59b92a822590544be8f32d666"
+  },
+  "source_digest": "866e692b9ab3546243d78199e6af9fd8647bbba59b92a822590544be8f32d666",
+  "sources": {
+    "README.md": {
+      "sha256": "866e692b9ab3546243d78199e6af9fd8647bbba59b92a822590544be8f32d666"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let vertices := Bool ⊕ (Fin 21 ⊕ Fin 21)\n  let adjacent (u v : vertices) : Prop :=\n    match u, v with\n    | .inl b, .inl d => b ≠ d\n    | .inl b, .inr (.inl _) | .inr (.inl _), .inl b => b = false\n    | .inl b, .inr (.inr _) | .inr (.inr _), .inl b => b = true\n    | .inr _, .inr _ => False\n  ∀ χ : SimpleGraph.TopEdgeLabeling (Fin 44) (Fin 3),\n    ∃ (c : Fin 3) (f : vertices ≃ Fin 44),\n      ∀ u v : vertices, adjacent u v → ((χ.labelGraph c)ᶜ).Adj (f u) (f v)\n",
+    "state": "preparing",
+    "target_digest": "39e48a400a45d62121ac0c689b26ec724368ddde2a81c7badebc395fa1e2a42e"
+  },
+  "target_id": "proposition"
+}
