@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "39e48a400a45d62121ac0c689b26ec724368ddde2a81c7badebc395fa1e2a42e",
-      "source": {
-        "revision": "8371a363af097384321c41d019387bafa6b96465",
-        "path": "README.md",
-        "sha256": "866e692b9ab3546243d78199e6af9fd8647bbba59b92a822590544be8f32d666",
-        "authors": [
-          "Amir Khamseh",
-          "Mohammad Hassan Safareh"
-        ],
-        "locator": "Page seven, Section Nine, Problem Nine dot One, second sentence, for twenty-one leaves at each centre",
-        "prior_credit": "Amir Khamseh and Mohammad Hassan Safareh pose this case in their classification question. Trureturing's blow-up construction supplies a three-colouring at the order of the tree that refutes equality for twenty-one leaves at each centre.\nAmir Khamseh 与 Mohammad Hassan Safareh 在分类问题中提出这一项。Trureturing 的膨胀构造给出树阶完全图上的反例染色，排除了每侧二十一叶时的等号。"
-      },
       "reading": {
         "en": {
           "statement": "Is $R_2^3(D(21,21))=44$? Equivalently, does every edge colouring of $K_{44}$ with three available colours contain a copy of $D(21,21)$ whose edges all avoid some common colour?",
@@ -36,7 +23,44 @@
           "title": "每侧二十一叶的平衡双星是否达到避色拉姆齐下界",
           "value": "本题判定每侧二十一叶的平衡双星能否达到由顶点数给出的避色拉姆齐下界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "K₄₃ 及更小的完全图都容不下 44 个不同顶点。K₄₄ 上双星须生成。单色和恰用两色的标号都被纳入，任选一种未用颜色即可。上游 K₄₆ 染色中允许有两个宿主顶点不被副本使用。",
+        "correspondence": {
+          "conclusion": "题面询问 R₂³(D(21,21))=44。等价断言是对 K₄₄ 的每个三色边标号，都存在一种颜色 c 和一个双星顶点到宿主顶点的双射，使每条双星边的像均避开 c。",
+          "correspondence": "README 第 5、13 行与登记英文题面及假设逐字一致。中英题面保留相同公式、固定叶数和量词顺序。Target 第 4–10 行给出顶点与树边，第 11–13 行依次量化所有标号、同一个被避开的颜色与同一个顶点双射，再逐边检查补图邻接。44 个顶点在同阶宿主内的单射必为双射。",
+          "definitions": "D(a,b) 由一条中心边和分别接在两个中心的 a、b 条悬挂边组成。三边染色是把有限简单完全图每条无向边映到固定三色集合。副本是普通子图。避色意味着全副本共缺至少一种颜色。R₂³(G) 是所有这类染色在 Kₙ 都强迫一个避色 G 副本的最小 n。https://arxiv.org/pdf/2612.18292v1#page=1",
+          "hypotheses": "固定 t=3、a=b=21，染色可以闲置任意颜色。嵌入只要求保留双星的边。两个叶组大小各 21，顶点彼此有别并与两个中心有别。",
+          "reviewer": "site-review-ZDk2DbQHAOC62nFMrpvlJDwABVDoNt00vjUGOEREHV0",
+          "scope": "只判定 Problem 9.1 第二句中 a=21 的一项。作者在第一句另问严格超过顶点数的最小 a。文章的 Theorem 1.3 覆盖 a=10、a=15 或 a≥28。固定目录内的 Problem 9.2 记录涉及比值收敛，其所用叶数 a 趋向无穷。https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=8",
+          "source_statement": "Amir Khamseh 与 Mohammad Hassan Safareh 的《On (t − 1)-chromatic Ramsey number of double stars》，arXiv:2612.18292v1，2026 年 12 月 11 日，印刷页与 PDF 页均为第 7 页，第 9 节 Problem 9.1 第二句。原句（恢复数学排版）为 “Decide whether $R^{3}_{2}(D(a,a)) = 2a+2$ in the remaining balanced cases $2\\leq a\\leq 9$ and $a\\in\\{11,\\ldots,27\\}\\setminus\\{15\\}$.” 本题固定 a=21。该段紧接着说明 a=21=q(q+1)/2 且 q=6，由于六阶射影平面不存在，文中所述射影平面构造无法直接用于此值。https://arxiv.org/pdf/2612.18292v1#page=7"
+        },
+        "dependencies": "冻结目标只导入 Mathlib，使用不交和、Bool、Fin、Equiv、SimpleGraph.TopEdgeLabeling 及颜色子图补图。Ramsey 等号的数学解释用原文 Definition 1.1 和顶点数下界。否证引文以固定提交的 exists_no_spanning_copy 为直接依据，由 exists_blowup_avoiding 和 exists_six_witness 支持。https://arxiv.org/pdf/2612.18292v1#page=1 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L127-L144",
+        "domains": "双星顶点为两个布尔值与两个 Fin 21 的不交和。宿主顶点为 Fin 44，颜色为 Fin 3，分别对应无标号问题中任选的 44 个顶点标签和三种颜色。Ramsey 数取最小自然数阶。",
+        "evidence": {
+          "audit_sha256": "83caa9952b927f9f946dbae7882efa5e2e2408af87b8252334beda58956863b8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "425ca5f4a1054a03e1b018ac5f7147b5e841e74de67ba749d0b5b5f7fe40bb62"
+        },
+        "nonvacuity": "常值标号给出实际的三色标号域元素，也有双方均为 44 个顶点的双射。双星有 43 条要求检查的边。上游构造给出一个实际的坏三色标号，使所有省略颜色和所有顶点双射都失败。",
+        "preparer": "site-publication-8371a363af097384321c41d019387bafa6b96465",
+        "reviewer": "site-review-ZDk2DbQHAOC62nFMrpvlJDwABVDoNt00vjUGOEREHV0",
+        "source_sha256": "866e692b9ab3546243d78199e6af9fd8647bbba59b92a822590544be8f32d666",
+        "target_digest": "39e48a400a45d62121ac0c689b26ec724368ddde2a81c7badebc395fa1e2a42e"
+      },
+      "source": {
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Page seven, Section Nine, Problem Nine dot One, second sentence, for twenty-one leaves at each centre",
+        "path": "README.md",
+        "prior_credit": "Amir Khamseh and Mohammad Hassan Safareh pose this case in their classification question. Trureturing's blow-up construction supplies a three-colouring at the order of the tree that refutes equality for twenty-one leaves at each centre.\nAmir Khamseh 与 Mohammad Hassan Safareh 在分类问题中提出这一项。Trureturing 的膨胀构造给出树阶完全图上的反例染色，排除了每侧二十一叶时的等号。",
+        "revision": "8371a363af097384321c41d019387bafa6b96465",
+        "sha256": "866e692b9ab3546243d78199e6af9fd8647bbba59b92a822590544be8f32d666"
+      },
+      "state": "ready",
+      "target_digest": "39e48a400a45d62121ac0c689b26ec724368ddde2a81c7badebc395fa1e2a42e"
     }
   }
 }
