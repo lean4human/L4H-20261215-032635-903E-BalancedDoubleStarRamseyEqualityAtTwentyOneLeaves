@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-032635-903E-BalancedDoubleStarRamseyEqualityAtTwentyOneLeaves",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "39e48a400a45d62121ac0c689b26ec724368ddde2a81c7badebc395fa1e2a42e",
+      "source": {
+        "revision": "8371a363af097384321c41d019387bafa6b96465",
+        "path": "README.md",
+        "sha256": "866e692b9ab3546243d78199e6af9fd8647bbba59b92a822590544be8f32d666",
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Page seven, Section Nine, Problem Nine dot One, second sentence, for twenty-one leaves at each centre",
+        "prior_credit": "Amir Khamseh and Mohammad Hassan Safareh pose this case in their classification question. Trureturing's blow-up construction supplies a three-colouring at the order of the tree that refutes equality for twenty-one leaves at each centre.\nAmir Khamseh 与 Mohammad Hassan Safareh 在分类问题中提出这一项。Trureturing 的膨胀构造给出树阶完全图上的反例染色，排除了每侧二十一叶时的等号。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Is $R_2^3(D(21,21))=44$? Equivalently, does every edge colouring of $K_{44}$ with three available colours contain a copy of $D(21,21)$ whose edges all avoid some common colour?",
+          "title": "Ramsey equality for the balanced double star with twenty-one leaves at each centre",
+          "value": "This decides whether the vertex-count lower bound is sharp for the balanced double star with twenty-one leaves at each centre."
+        },
+        "zh": {
+          "statement": "$R_2^3(D(21,21))=44$ 是否成立？等价地，完全图 $K_{44}$ 的每种三边染色是否都含有一个 $D(21,21)$ 副本，使其所有边都避开同一种颜色？",
+          "title": "每侧二十一叶的平衡双星是否达到避色拉姆齐下界",
+          "value": "本题判定每侧二十一叶的平衡双星能否达到由顶点数给出的避色拉姆齐下界。"
+        }
+      }
+    }
+  }
 }
